@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Staff dashboard · ClinicFlow demo</title>
+  <meta name="theme-color" content="#6b2a8e">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236b2a8e'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='white' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-staff">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+
+  <div class="demo-banner" role="note">
+    <div class="container wide demo-banner-inner">
+      <span class="demo-pill">Prototype</span>
+      <p data-i18n="demo.staffBanner">Staff demo with no sign-in. Sample data only, stored in this browser — not for real patient records.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container wide header-inner">
+      <a class="brand" href="staff.html" aria-label="ClinicFlow staff dashboard">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><defs><linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b2a8e"/><stop offset="1" stop-color="#c4177e"/></linearGradient></defs><rect width="32" height="32" rx="10"/><path d="M16 9v14M9 16h14"/></svg>
+        </span>
+        <span class="brand-name">ClinicFlow</span>
+        <span class="brand-sub" data-i18n="staff.label">Staff</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html" data-i18n="nav.patientPage">Patient booking page</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container wide">
+      <div class="staff-head">
+        <div>
+          <p class="eyebrow" id="staff-clinic"></p>
+          <h1 id="staff-title">Appointments</h1>
+        </div>
+        <div class="staff-head-meta" id="staff-meta"></div>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="Dashboard sections" id="tabs"></div>
+
+      <section id="panel-appointments" class="tab-panel" role="tabpanel" aria-labelledby="tab-appointments" tabindex="-1"></section>
+      <section id="panel-board" class="tab-panel" role="tabpanel" aria-labelledby="tab-board" tabindex="-1" hidden></section>
+      <section id="panel-reminders" class="tab-panel" role="tabpanel" aria-labelledby="tab-reminders" tabindex="-1" hidden></section>
+      <section id="panel-settings" class="tab-panel" role="tabpanel" aria-labelledby="tab-settings" tabindex="-1" hidden></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container wide footer-inner">
+      <p><strong>ClinicFlow</strong> · <span data-i18n="footer.note">Interactive prototype. Not a medical service and not suitable for real patient data.</span></p>
+      <button type="button" class="btn btn--link" data-action="reset-demo" data-i18n="footer.reset">Reset demo data</button>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/time.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/slots.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>

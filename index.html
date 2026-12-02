@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Book an appointment · ClinicFlow demo</title>
+  <meta name="description" content="ClinicFlow demo prototype — book a clinic appointment with sample data.">
+  <meta name="theme-color" content="#6b2a8e">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236b2a8e'/%3E%3Cpath d='M16 9v14M9 16h14' stroke='white' stroke-width='3.2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="page-patient">
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to main content</a>
+
+  <div class="demo-banner" role="note">
+    <div class="container demo-banner-inner">
+      <span class="demo-pill">Prototype</span>
+      <p data-i18n="demo.banner">Demo with sample data. Please don’t enter real patient details — bookings stay in this browser and no messages are sent.</p>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="ClinicFlow demo, home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><defs><linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b2a8e"/><stop offset="1" stop-color="#c4177e"/></linearGradient></defs><rect width="32" height="32" rx="10"/><path d="M16 9v14M9 16h14"/></svg>
+        </span>
+        <span class="brand-name">ClinicFlow</span>
+      </a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="#book" data-route="book" data-i18n="nav.book">Book</a>
+        <a href="#manage" data-route="manage" data-i18n="nav.manage">Manage booking</a>
+        <a href="staff.html" class="nav-staff" data-i18n="nav.staff">Staff view</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- Booking view -->
+    <div id="view-book" data-view="book">
+      <section class="hero" aria-labelledby="clinic-name">
+        <div class="hero-blobs" aria-hidden="true">
+          <span class="blob blob--1"></span><span class="blob blob--2"></span><span class="blob blob--3"></span>
+        </div>
+        <div class="container hero-inner">
+          <div class="hero-text">
+            <p class="eyebrow eyebrow--pill" data-i18n="hero.eyebrow">Book online in under a minute</p>
+            <h1 id="clinic-name" class="hero-title"></h1>
+            <p id="clinic-tagline" class="hero-lede"></p>
+            <div class="hero-cta">
+              <button type="button" class="btn btn--primary btn--lg" data-action="scroll-book"><span data-i18n="hero.book">Book an appointment</span><span data-icon="arrowRight"></span></button>
+              <a href="#manage" class="btn btn--glass btn--lg" data-i18n="hero.find">Find my booking</a>
+            </div>
+            <ul class="hero-meta" id="clinic-meta" aria-label="Clinic details"></ul>
+          </div>
+          <aside class="hero-card" id="hero-card" aria-label="Next available appointment"></aside>
+        </div>
+        <svg class="hero-wave" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 70 C 100 30, 200 110, 300 70 S 500 30, 600 70 S 800 110, 900 70 S 1100 30, 1200 70"/>
+          <path d="M0 90 C 100 50, 200 130, 300 90 S 500 50, 600 90 S 800 130, 900 90 S 1100 50, 1200 90"/>
+        </svg>
+        <svg class="hero-edge" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0 38 C 260 78 520 4 760 26 S 1220 70 1440 18 V70 H0 Z"/></svg>
+      </section>
+
+      <div class="container layout" id="book-section">
+        <section id="booking" class="card booking-card" aria-labelledby="booking-title"></section>
+        <aside id="clinic-info" class="info-stack" aria-label="About the clinic"></aside>
+      </div>
+
+      <section class="container how" aria-labelledby="how-title">
+        <div class="how-head">
+          <p class="eyebrow eyebrow--pill" data-i18n="how.eyebrow">How it works</p>
+          <h2 id="how-title" class="section-heading" data-i18n="how.title">Your visit, booked in three steps</h2>
+        </div>
+        <ol class="how-steps">
+          <li class="how-step"><span class="how-icon" data-icon="stethoscope"></span><span class="how-num" aria-hidden="true">01</span><h3 data-i18n="how.s1">Pick a service &amp; doctor</h3><p data-i18n="how.s1d">See each doctor’s working days and the next free time at a glance.</p></li>
+          <li class="how-step"><span class="how-icon" data-icon="calendar"></span><span class="how-num" aria-hidden="true">02</span><h3 data-i18n="how.s2">Choose a time that suits you</h3><p data-i18n="how.s2d">Only real openings are shown — no past times and no double bookings.</p></li>
+          <li class="how-step"><span class="how-icon" data-icon="check"></span><span class="how-num" aria-hidden="true">03</span><h3 data-i18n="how.s3">Get your reference</h3><p data-i18n="how.s3d">Use it to check your status, add the visit to your calendar or ask for a change.</p></li>
+        </ol>
+      </section>
+    </div>
+
+    <!-- Manage view -->
+    <div id="view-manage" data-view="manage" hidden>
+      <div class="container narrow">
+        <div class="page-head">
+          <p class="eyebrow" data-i18n="manage.eyebrow">Already booked?</p>
+          <h1 class="page-title" data-i18n="manage.title">Manage your booking</h1>
+          <p class="muted" data-i18n="manage.lede">Enter the reference from your confirmation to check its status or ask the clinic to change it.</p>
+        </div>
+        <form id="find-form" class="card find-card" novalidate>
+          <label for="find-ref" class="field-label" data-i18n="manage.refLabel">Booking reference</label>
+          <div class="find-row">
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true"></span>
+              <input id="find-ref" name="ref" class="input input--ref" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CF-7K2M9Q" aria-describedby="find-hint find-error" maxlength="12">
+            </div>
+            <button type="submit" class="btn btn--primary" data-i18n="manage.find">Find booking</button>
+          </div>
+          <p id="find-hint" class="hint" data-i18n="manage.hint">Six letters and numbers after “CF-”. Try one from the staff view if you’re exploring the demo.</p>
+          <p id="find-error" class="field-error" hidden></p>
+        </form>
+        <div id="manage-result" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>ClinicFlow</strong> · <span data-i18n="footer.note">Interactive prototype. Not a medical service and not suitable for real patient data.</span></p>
+      <button type="button" class="btn btn--link" data-action="reset-demo" data-i18n="footer.reset">Reset demo data</button>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/time.js"></script>
+  <script src="js/strings.js"></script>
+  <script src="js/slots.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/motion.js"></script>
+  <button type="button" class="help-fab" data-action="help" aria-haspopup="dialog"><span data-icon="message"></span><span class="help-fab-label" data-i18n="help.fab">Need help?</span></button>
+
+  <script src="js/booking.js"></script>
+</body>
+</html>
